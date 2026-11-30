@@ -68,6 +68,10 @@ function rewriteLocalUrls(html, basePath) {
         return attribute;
       }
 
+      if (url === basePath || url.startsWith(`${basePath}/`)) {
+        return attribute;
+      }
+
       const suffixIndex = url.search(/[?#]/);
       const pathname = suffixIndex === -1 ? url : url.slice(0, suffixIndex);
       const suffix = suffixIndex === -1 ? "" : url.slice(suffixIndex);

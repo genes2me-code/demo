@@ -5,6 +5,7 @@ const { renderPage, routeForFile } = require("./site-template");
 
 const root = path.resolve(__dirname);
 const port = Number(process.env.PORT) || 5173;
+const basePath = (process.env.BASE_PATH || "/demo").replace(/\/+$/, "");
 
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
@@ -32,6 +33,10 @@ function resolveFile(pathname) {
 
   if (decodedPath.includes("\0") || decodedPath.includes("\\")) {
     return null;
+  }
+
+  if (decodedPath === basePath || decodedPath.startsWith(`${basePath}/`)) {
+    decodedPath = decodedPath.slice(basePath.length) || "/";
   }
 
   const relativePath = decodedPath.replace(/^\/+/, "");
