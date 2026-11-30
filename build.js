@@ -6,10 +6,13 @@ const root = __dirname;
 const outputDirectory = path.join(root, "dist");
 const ignoredRootEntries = new Set([
   "build.js",
+  ".github",
+  ".gitignore",
   "dist",
   "node_modules",
   "package.json",
   "partials",
+  "README.md",
   "server.js",
   "site-template.js",
 ]);
